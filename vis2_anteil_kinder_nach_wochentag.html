@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-9321cb5cc666fbff5bf0f658ded3cbce"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "gruppe", "title": "Gruppe", "type": "nominal"}, "column": {"field": "ort", "sort": ["Nord", "Mitte", "S\u00fcd"], "title": null, "type": "nominal"}, "tooltip": [{"field": "ort", "title": "Ort", "type": "nominal"}, {"field": "wochentag", "title": "Wochentag", "type": "nominal"}, {"field": "gruppe", "title": "Gruppe", "type": "nominal"}, {"field": "anteil", "format": ".1f", "title": "Anteil (%)", "type": "quantitative"}], "x": {"field": "wochentag", "title": "Wochentag", "type": "ordinal"}, "y": {"field": "anteil", "title": "Anteil (%)", "type": "quantitative"}}, "width": 200, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-9321cb5cc666fbff5bf0f658ded3cbce": [{"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Friday", "gruppe": "anteil_erwachsene", "anteil": 98.36874888396375, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Monday", "gruppe": "anteil_erwachsene", "anteil": 98.241786351086, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Saturday", "gruppe": "anteil_erwachsene", "anteil": 98.38827557025812, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Sunday", "gruppe": "anteil_erwachsene", "anteil": 97.9890428617467, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Thursday", "gruppe": "anteil_erwachsene", "anteil": 84.81012658227847, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Tuesday", "gruppe": "anteil_erwachsene", "anteil": 98.25159494984744, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Wednesday", "gruppe": "anteil_erwachsene", "anteil": 98.05733455321744, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Friday", "gruppe": "anteil_erwachsene", "anteil": 99.14915427985649, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Monday", "gruppe": "anteil_erwachsene", "anteil": 99.0152743769941, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Saturday", "gruppe": "anteil_erwachsene", "anteil": 98.62393923765765, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Sunday", "gruppe": "anteil_erwachsene", "anteil": 99.17807126042374, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Thursday", "gruppe": "anteil_erwachsene", "anteil": 100.0, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Tuesday", "gruppe": "anteil_erwachsene", "anteil": 99.0766873248179, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Wednesday", "gruppe": "anteil_erwachsene", "anteil": 99.01710155148096, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Friday", "gruppe": "anteil_erwachsene", "anteil": 63.580119284294234, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Monday", "gruppe": "anteil_erwachsene", "anteil": 97.04731014427917, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Saturday", "gruppe": "anteil_erwachsene", "anteil": 75.79778530787176, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Sunday", "gruppe": "anteil_erwachsene", "anteil": 94.53935461086832, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Thursday", "gruppe": "anteil_erwachsene", "anteil": 85.84905660377359, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Tuesday", "gruppe": "anteil_erwachsene", "anteil": 96.94662067352667, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Wednesday", "gruppe": "anteil_erwachsene", "anteil": 96.829922844683, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Friday", "gruppe": "anteil_kinder", "anteil": 1.6312511160362593, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Monday", "gruppe": "anteil_kinder", "anteil": 1.7582136489140001, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Saturday", "gruppe": "anteil_kinder", "anteil": 1.6117244297418933, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Sunday", "gruppe": "anteil_kinder", "anteil": 2.0109571382533034, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Thursday", "gruppe": "anteil_kinder", "anteil": 15.18987341772152, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Tuesday", "gruppe": "anteil_kinder", "anteil": 1.7484050501525603, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Mitte)", "wochentag": "Wednesday", "gruppe": "anteil_kinder", "anteil": 1.9426654467825557, "ort": "Mitte"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Friday", "gruppe": "anteil_kinder", "anteil": 0.8508457201435161, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Monday", "gruppe": "anteil_kinder", "anteil": 0.9847256230059042, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Saturday", "gruppe": "anteil_kinder", "anteil": 1.3760607623423509, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Sunday", "gruppe": "anteil_kinder", "anteil": 0.8219287395762678, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Thursday", "gruppe": "anteil_kinder", "anteil": 0.0, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Tuesday", "gruppe": "anteil_kinder", "anteil": 0.9233126751820925, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (Nord)", "wochentag": "Wednesday", "gruppe": "anteil_kinder", "anteil": 0.982898448519041, "ort": "Nord"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Friday", "gruppe": "anteil_kinder", "anteil": 36.419880715705766, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Monday", "gruppe": "anteil_kinder", "anteil": 2.9526898557208368, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Saturday", "gruppe": "anteil_kinder", "anteil": 24.202214692128237, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Sunday", "gruppe": "anteil_kinder", "anteil": 5.460645389131683, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Thursday", "gruppe": "anteil_kinder", "anteil": 14.150943396226415, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Tuesday", "gruppe": "anteil_kinder", "anteil": 3.0533793264733395, "ort": "S\u00fcd"}, {"location_name": "Bahnhofstrasse (S\u00fcd)", "wochentag": "Wednesday", "gruppe": "anteil_kinder", "anteil": 3.1700771553170073, "ort": "S\u00fcd"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
