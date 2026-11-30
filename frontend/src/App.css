@@ -1,0 +1,50 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+.app {                                  /* Seite besteht aus drei Zeilen: Header, Main und Footer*/
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1fr;          /* nur eine Spalte über die ganze Breite */
+  grid-template-rows: auto 1fr auto;   /* Header so hoch wie Inhalt, Main füllt den Rest, Footer so hoch wie Inhalt */
+}
+
+header {
+  background: rgb(70, 180, 217);
+  padding: 16px 24px;
+}
+
+main {
+  background: white;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+
+footer {
+  background: rgb(70, 180, 217);
+  padding: 8px 24px;
+}
+
+
+.box{
+      background: white;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.fokus-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* links 2 Teile, rechts 1 Teil der Breite */
+  gap: 24px;
+}
+
+.fokus-karte {
+  background: #e0e0e0;   /* Platzhalter, bis die Karte da ist */
+  min-height: 300px;
+  border-radius: 8px;
+}
