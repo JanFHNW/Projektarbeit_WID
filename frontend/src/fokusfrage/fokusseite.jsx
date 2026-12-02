@@ -1,3 +1,5 @@
+import Karte from "./karte";
+
 export default function FokusSeite() {
   return(
     <section className="box fokus-layout">
@@ -8,7 +10,7 @@ export default function FokusSeite() {
       </div>
 
       <div className="fokus-karte">
-        Karte
+        <Karte/>
       </div>
     </section>
 
