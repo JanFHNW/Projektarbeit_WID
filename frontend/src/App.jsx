@@ -1,4 +1,4 @@
-import Header from "./komponenten/header";
+
 import FokusSeite from "./fokusfrage/fokusseite";
 import ExplorationSeite from "./exploration/explorationseite";
 import "./App.css";
@@ -9,7 +9,8 @@ import "./App.css";
 export default function App() {
   return (
     <div className="app">
-      <Header />                
+      import { Typography } from "@mui/material";
+    <header> <Typography variant="h4">Passantenfrequenzen Bahnhofstrasse Zürich</Typography> </header>         
       <main>
         <FokusSeite />
         <ExplorationSeite />
