@@ -9,7 +9,7 @@ import "./App.css";
 export default function App() {
   return (
     <div className="app">
-    <header> <Typography variant="h4">Passantenfrequenzen Bahnhofstrasse Zürich</Typography> </header>         
+    <header> <Typography variant="h4">Wann ist der Anteil der Kinder im Vergleich zu den erwachsenen Fussgängern am grössten? </Typography> </header>         
       <main>
         <FokusSeite />
         <ExplorationSeite />
