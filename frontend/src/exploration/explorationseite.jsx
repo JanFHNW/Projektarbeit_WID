@@ -1,3 +1,12 @@
+import Sidebar from "./sidebar.jsx"
+import Diagramm from "./diagramm.jsx"
+
+
 export default function ExplorationSeite() {
-  return <section id="exploration" className="box">Exploration (folgt)</section>;
+  return    <div className="ExplorationSeite">
+        <Sidebar /> 
+        <Diagramm />
+
+
+      </div>;
 }

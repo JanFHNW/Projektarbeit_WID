@@ -48,3 +48,15 @@ footer {
   min-height: 300px;
   border-radius: 8px;
 }
+
+.ExplorationSeite {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ExplorationSeite .aside {
+  width: 200px;
+}
+
