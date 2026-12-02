@@ -43,8 +43,8 @@ footer {
   gap: 24px;
 }
 
-.fokus-karte {
-  background: #e0e0e0;   /* Platzhalter, bis die Karte da ist */
+.karte {
+  height: 100%;
   min-height: 300px;
   border-radius: 8px;
 }
