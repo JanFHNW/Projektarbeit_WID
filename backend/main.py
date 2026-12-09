@@ -12,11 +12,11 @@ daten["stunde"] = daten["zeit"].dt.hour
 daten["wochentag"] = daten["zeit"].dt.day_name()
 
 
-# Fehlmessungen entfernen: keine Erwachsenen, aber Kinder gezählt
+# Fehlmessungen entfernen: keine Erwachsenen, aber Kinder gezählt, dies macht kein Sinn
 fehler = (daten["adult_pedestrians_count"] == 0) & (
     daten["child_pedestrians_count"] > 0
 )
-daten = daten[~fehler]
+daten = daten[~fehler]  # ~ = "nicht": alle Zeilen behalten, die keine Fehlmessung sind
 
 # auf drei Bahnhofstrasse-Standorte filtern und mir Kurzname ergänzen
 namen = {
@@ -27,15 +27,18 @@ namen = {
 bahnhofstrasse = daten[daten["location_name"].isin(namen)].copy()
 bahnhofstrasse["ort"] = bahnhofstrasse["location_name"].map(namen)
 
+# tage später für headmap
 tage = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5174"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[
+        "http://localhost:5174"
+    ],  # Wer darf zugreifen: nur das Frontend auf Port 5174
+    allow_methods=["GET"],  # Welche Methoden erlaubt sind: get
+    allow_headers=["*"],  # Welche Header das Frontend mitschicken darf: alle
 )
 
 
@@ -43,23 +46,28 @@ app.add_middleware(
 @app.get("/api/fokus/spec")
 def fokus_spec():
     daten_platzhalter = alt.NamedData(name="heatmap")
-    brush2 = alt.selection_interval()
+
+    brush2 = alt.selection_interval()  # erstellt eine Auswahl per Rechteck
 
     heatmap = (
         alt.Chart(daten_platzhalter)
         .mark_rect()
         .encode(
             x=alt.X("stunde:O", title="Uhrzeit"),
-            y=alt.Y("wochentag:O", sort=tage, title=None),
-            row=alt.Row("ort:N", sort=["Nord", "Mitte", "Süd"]),
+            y=alt.Y(
+                "wochentag:O", sort=tage, title=None
+            ),  # Wochentage werden nach obiger Definition sortiert
+            row=alt.Row(
+                "ort:N", sort=["Nord", "Mitte", "Süd"]
+            ),  # erstellt für jeden ort eine eigene head map
             color=alt.condition(
-                brush2,
-                alt.Color(
+                brush2,  # WENN: Feld liegt in der Auswahl
+                alt.Color(  # DANN: Farbe nach Kinderanteil
                     "anteil_kinder:Q",
                     title="Anteil Kinder (%)",
                     scale=alt.Scale(scheme="blues", domain=[0, 5], clamp=True),
                 ),
-                alt.value("lightgray"),
+                alt.value("lightgray"),  # SONST: hellgrau
             ),
         )
         .add_params(brush2)
