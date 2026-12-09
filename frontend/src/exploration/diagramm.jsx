@@ -13,7 +13,7 @@ export default function Diagramm() {
 
   return (
     <div>
-      {spec ? <VegaEmbed spec={spec} /> : "Hier sollte ein Digramm sein"}
+      {spec ? <VegaEmbed spec={spec} /> : "Füre in der Python Konsole des Backends den Befehl 'uvicorn Diagramm:app --reload --port 8000' aus, um das Diagramm zu laden."}
     </div>
   );
 }
