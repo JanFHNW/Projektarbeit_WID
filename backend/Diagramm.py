@@ -1,8 +1,11 @@
 import altair as alt
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import pandas as pd
+from datetime import date
 
-BASE = "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/"
+
+
 
 app = FastAPI()
 app.add_middleware(
@@ -12,19 +15,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+df = pd.read_csv("Gesamtdatensatz.csv", usecols=["timestamp", "location_name", "pedestrians_count"])
+df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True).dt.tz_convert("Europe/Zurich")
 
 @app.get("/chart")
 def get_chart():
+    agg = (
+        df.groupby("location_name", as_index=False)["pedestrians_count"]
+        .sum()
+    )
+
     chart = (
-        alt.Chart(BASE + "cars.json")
-        .mark_point()
+        alt.Chart(agg)
+        .mark_bar()
         .encode(
-            x="Horsepower:Q",
-            y="Miles_per_Gallon:Q",
-            color="Origin:N",
-            tooltip=["Name:N", "Horsepower:Q", "Miles_per_Gallon:Q"],
+            x=alt.X("location_name:N", title="Standort"),
+            y=alt.Y("pedestrians_count:Q", title="Passanten"),
+            tooltip=["location_name:N", "pedestrians_count:Q"],
         )
-        .properties(width=500, height=300)
+        .properties(width=1000, height=600)
         .interactive()
     )
     return chart.to_dict()
