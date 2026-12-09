@@ -1,0 +1,13 @@
+# Python-Umgebung für das Backend und das Notebook
+# Einrichten:  conda env create -f environment.yml
+# Aktivieren:  conda activate passanten
+name: passanten
+channels:
+  - conda-forge        # nur conda-forge, damit numpy/pandas/pyarrow zueinander passen
+dependencies:
+  - python=3.12
+  - fastapi            # Web-Framework für die Endpunkte
+  - uvicorn            # Webserver, der die FastAPI-App ausführt
+  - pandas             # Daten laden, filtern, aggregieren
+  - altair>=6          # Vega-Lite-Specs erzeugen (Altair 6 = Vega-Lite 6, passend zum Frontend)
+  - ipykernel          # damit das Notebook diese Umgebung als Kernel nutzen kann
