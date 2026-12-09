@@ -13,7 +13,7 @@ export default function Diagramm() {
 
   return (
     <div>
-      {spec ? <VegaEmbed spec={spec} /> : "Lädt…"}
+      {spec ? <VegaEmbed spec={spec} /> : "Hier sollte ein Digramm sein"}
     </div>
   );
 }
