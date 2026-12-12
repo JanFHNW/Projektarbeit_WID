@@ -2,9 +2,10 @@ import altair as alt
 import pandas as pd
 from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
+from pathlib import Path
 
 # Daten laden und Zeitformat anpassen
-daten = pd.read_csv("Gesamtdatensatz.csv")
+daten = pd.read_csv(Path(__file__).resolve().parent / "Gesamtdatensatz.csv")
 daten["zeit"] = pd.to_datetime(daten["timestamp"], utc=True).dt.tz_convert(
     "Europe/Zurich"
 )
@@ -33,7 +34,12 @@ tage = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5174"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -101,3 +107,24 @@ def fokus_data():
         heat["child_pedestrians_count"] / heat["pedestrians_count"] * 100
     ).round(2)
     return Response(heat.to_json(orient="records"), media_type="application/json")
+
+#Erkundungsvisualisierung:
+@app.get("/chart")
+def get_chart():
+    agg = (
+        daten.groupby("location_name", as_index=False)["pedestrians_count"]
+        .sum()
+    )
+
+    chart = (
+        alt.Chart(agg)
+        .mark_bar()
+        .encode(
+            x=alt.X("location_name:N", title="Standort"),
+            y=alt.Y("pedestrians_count:Q", title="Passanten"),
+            tooltip=["location_name:N", "pedestrians_count:Q"],
+        )
+        .properties(width=1000, height=600)
+        .interactive()
+    )
+    return chart.to_dict()

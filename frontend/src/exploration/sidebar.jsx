@@ -61,6 +61,7 @@ export default function Sidebar() {
               <FormControlLabel value="Erwachsene" control={<Radio />} label="Erwachsene" />
               <FormControlLabel value="Kinder" control={<Radio />} label="Kinder" />
             </RadioGroup>
+
           </FormControl>
         </Box>
       </aside>
