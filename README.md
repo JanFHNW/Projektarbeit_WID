@@ -1,7 +1,5 @@
 # Passantenfrequenzen Bahnhofstrasse Zürich
 
-Projektarbeit im Modul **3050 Webprogrammierung und interaktive Datenvisualisierung** (FHNW, HS 26)
-von Vanessa und Jan.
 
 Die Web-Applikation beantwortet eine Fokusfrage zu den Passantenfrequenzen an der Bahnhofstrasse
 Zürich und lässt danach den gesamten Datensatz interaktiv erkunden.
@@ -14,13 +12,13 @@ Zürich und lässt danach den gesamten Datensatz interaktiv erkunden.
 Stündliche Passantenzählungen (Laserscanner) an vier Standorten: Bahnhofstrasse Nord, Mitte, Süd
 und Lintheschergasse, von Herbst 2021 bis Sommer 2025. Unterschieden wird zwischen Erwachsenen
 und Kindern. Quelle: *Passantenfrequenzen an der Bahnhofstrasse – Stundenwerte*, hystreet.com /
-Open Data Stadt Zürich (Lizenz CC BY).
+Open Data Stadt Zürich.
 
-Der Gesamtdatensatz (`backend/Gesamtdatensatz.csv`, ca. 26 MB) wird beim Start des Backends einmal
+Der Gesamtdatensatz (`backend/Gesamtdatensatz.csv`) wird beim Start des Backends einmal
 in einen Pandas-DataFrame geladen. Ans Frontend gehen nur aggregierte Daten bzw. fertige Diagramme.
 
 ### Teil 1 – Fokusfrage
-> **Wann ist der Anteil der Kinder im Vergleich zu den erwachsenen Fussgängern am grössten?**
+**Wann ist der Anteil der Kinder im Vergleich zu den erwachsenen Fussgängern am grössten?**
 
 - **Heatmap** (Wochentag × Uhrzeit) für die drei Bahnhofstrasse-Standorte; die Farbe zeigt den
   Kinderanteil in Prozent (Skala bis 5 %, höhere Werte in der dunkelsten Farbe).
@@ -81,8 +79,7 @@ conda activate passanten
 cd backend
 python -m uvicorn main:app --reload
 ```
-Das Backend läuft auf **http://localhost:8000**. Es muss im Ordner `backend` gestartet werden,
-weil dort die CSV-Datei liegt. Der erste Start dauert einige Sekunden (Datensatz wird geladen).
+Das Backend läuft auf **http://localhost:8000**. 
 
 ### 3. Frontend starten (Terminal 2)
 ```bash
@@ -91,8 +88,7 @@ npm run dev
 ```
 Danach im Browser **http://localhost:5173** öffnen.
 
-> Das Backend erlaubt Anfragen (CORS) nur von den Ports 5173 und 5174. Falls Vite einen anderen
-> Port anzeigt, läuft vermutlich noch ein alter Dev-Server – diesen beenden und neu starten.
+> Das Backend erlaubt Anfragen (CORS) nur von den Ports 5173 und 5174. 
 
 ---
 
@@ -128,6 +124,3 @@ Projektarbeit_WID/
         └── exploration/       Seitenleiste, Diagramm, explorationseite
 ```
 
-## Aufteilung
-- **Vanessa:** Fokusfrage (Heatmap, Brush, Karte), Fokus-Endpunkte im Backend
-- **Jan:** Exploration (Seitenleiste, Diagramm), Exploration-Endpunkte im Backend
