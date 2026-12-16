@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Sidebar from "./sidebar.jsx";
 import Diagramm from "./diagramm.jsx";
+import { Button } from "@mui/material";
 
 export default function ExplorationSeite() {
   const [ort, setOrt] = useState("Mitte");
@@ -10,6 +11,14 @@ export default function ExplorationSeite() {
   const [anzeige, setAnzeige] = useState("anteil");     // "anteil" oder "zahlen"
   const [werte, setWerte] = useState(["Insgesamt"]);    // angehakte Balken
   const [optionen, setOptionen] = useState([]);         // Einträge im Dropdown
+   
+  const zuruecksetzen = () => {
+    setOrt("Mitte");
+    setZeitraum("Tag");
+    setDatum("2021-10-15");
+    setAnzeige("anteil");
+    setWerte(["Insgesamt"]);
+  };
 
   // Neue Einträge laden, wenn Ort oder Zeitraum wechselt
   useEffect(() => {
@@ -44,6 +53,9 @@ export default function ExplorationSeite() {
       />
       <div style={{ flex: 1, minWidth: 0, padding: 16 }}>
         <h2>Exploration</h2>
+          <Button variant="outlined" size="small" onClick={zuruecksetzen} sx={{ mb: 2 }}>
+          Filter zurücksetzen
+        </Button>
         <Diagramm ort={ort} zeitraum={zeitraum} datum={datum}
           anzeige={anzeige} werte={werte} />
       </div>
