@@ -48,3 +48,14 @@ footer {
   color: #555;
   font-size: 0.9rem;
 }
+
+footer {
+  background: rgba(76, 110, 245, 1);
+  padding: 8px 24px;
+  color: white;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: white;
+}

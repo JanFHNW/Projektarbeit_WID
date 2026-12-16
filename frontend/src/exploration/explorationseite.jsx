@@ -43,7 +43,7 @@ export default function ExplorationSeite() {
         werte={werte} setWerte={setWerte}
       />
       <div style={{ flex: 1, minWidth: 0, padding: 16 }}>
-        <div style={{ fontSize: "2rem", textAlign: "center" }}>Exploration</div>
+        <h2>Exploration</h2>
         <Diagramm ort={ort} zeitraum={zeitraum} datum={datum}
           anzeige={anzeige} werte={werte} />
       </div>
