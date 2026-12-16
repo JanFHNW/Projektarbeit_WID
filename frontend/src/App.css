@@ -1,8 +1,4 @@
-html,
-body {
-  height: 100%;
-  margin: 0;
-}
+
 
 .app {                                  /* Seite besteht aus drei Zeilen: Header, Main und Footer*/
   display: grid;
@@ -44,19 +40,11 @@ footer {
 }
 
 .karte {
-  height: 100%;
-  min-height: 300px;
+  height: 500px;
   border-radius: 8px;
 }
 
-.ExplorationSeite {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
+.hinweis {
+  color: #555;
+  font-size: 0.9rem;
 }
-
-.ExplorationSeite .aside {
-  width: 200px;
-}
-

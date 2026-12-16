@@ -1,6 +1,7 @@
 """Gemeinsames Backend für Fokusfrage und Exploration.
 Starten mit:  uvicorn main:app --reload
 """
+
 from datetime import date
 from functools import lru_cache
 from typing import Literal
@@ -34,8 +35,17 @@ df = pd.read_csv(
 zeit = pd.to_datetime(df.pop("timestamp"), utc=True).dt.tz_convert("Europe/Zurich")
 df["tag"] = zeit.dt.tz_localize(None).dt.normalize()  # Datum ohne Uhrzeit
 df["stunde"] = zeit.dt.hour
-df["wochentag"] = zeit.dt.day_name()
-
+df["wochentag"] = zeit.dt.dayofweek.map(
+    {
+        0: "Montag",
+        1: "Dienstag",
+        2: "Mittwoch",
+        3: "Donnerstag",
+        4: "Freitag",
+        5: "Samstag",
+        6: "Sonntag",
+    }
+)
 # Fehlmessungen entfernen: Kinder gezählt, aber keine Erwachsenen
 df = df[~((df[ERWACHSENE] == 0) & (df[KINDER] > 0))]
 
@@ -53,7 +63,7 @@ bahnhofstrasse = df[df["location_name"].isin(namen)].copy()
 bahnhofstrasse["ort"] = bahnhofstrasse["location_name"].map(namen)
 
 # Reihenfolge der Wochentage für die Heatmap
-tage = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+tage = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 
 
 # Fokusfrage: Spec OHNE Daten
@@ -123,8 +133,20 @@ def fokus_data():
 # =====================================================================
 # TEIL 2: EXPLORATION  (/api/optionen und /chart)
 # =====================================================================
-MONATE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
-          "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+MONATE = [
+    "Jan",
+    "Feb",
+    "Mär",
+    "Apr",
+    "Mai",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Okt",
+    "Nov",
+    "Dez",
+]
 WOCHENTAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
 
@@ -147,8 +169,11 @@ def zeitfenster(zeitraum, datum):
 def erstelle_chart(ort, zeitraum, anzeige, werte, datum):
     # 1. Filtern nach Ort und Zeitfenster
     start, ende = zeitfenster(zeitraum, datum)
-    maske = ((df["tag"] >= start) & (df["tag"] < ende)
-             & df["location_name"].str.contains(ort, regex=False))
+    maske = (
+        (df["tag"] >= start)
+        & (df["tag"] < ende)
+        & df["location_name"].str.contains(ort, regex=False)
+    )
     daten = df[maske]
     if daten.empty:
         raise HTTPException(404, "Keine Daten für diese Auswahl")
@@ -170,12 +195,16 @@ def erstelle_chart(ort, zeitraum, anzeige, werte, datum):
         beschriften = lambda m: MONATE[m - 1]
 
     # 3. Summieren (groupby sortiert die Gruppen automatisch)
-    agg = daten.groupby(gruppe.rename("gruppe"))[[ERWACHSENE, KINDER]].sum().reset_index()
+    agg = (
+        daten.groupby(gruppe.rename("gruppe"))[[ERWACHSENE, KINDER]].sum().reset_index()
+    )
     agg["label"] = agg.pop("gruppe").map(beschriften)
 
     # 4. Total und Kinderanteil berechnen
     agg["total"] = agg[ERWACHSENE] + agg[KINDER]
-    agg["anteil"] = (agg[KINDER] / agg["total"].where(agg["total"] > 0) * 100).fillna(0).round(2)
+    agg["anteil"] = (
+        (agg[KINDER] / agg["total"].where(agg["total"] > 0) * 100).fillna(0).round(2)
+    )
 
     # 5. Diagramm: entweder Anteil in % oder absolute Zahlen
     name = ort if ort == "Lintheschergasse" else f"Bahnhofstrasse {ort}"
@@ -184,43 +213,62 @@ def erstelle_chart(ort, zeitraum, anzeige, werte, datum):
 
     if anzeige == "anteil":
         titel = "Anteil Kinder"
-        chart = alt.Chart(agg).mark_bar(color="#4c6ef5").encode(
-            x=x,
-            y=alt.Y("anteil:Q", title="Anteil Kinder (%)"),
-            tooltip=[
-                alt.Tooltip("label:O", title=achse),
-                alt.Tooltip("anteil:Q", title="Anteil Kinder (%)"),
-                alt.Tooltip(f"{KINDER}:Q", title="Kinder"),
-                alt.Tooltip(f"{ERWACHSENE}:Q", title="Erwachsene"),
-            ],
+        chart = (
+            alt.Chart(agg)
+            .mark_bar(color="#4c6ef5")
+            .encode(
+                x=x,
+                y=alt.Y("anteil:Q", title="Anteil Kinder (%)"),
+                tooltip=[
+                    alt.Tooltip("label:O", title=achse),
+                    alt.Tooltip("anteil:Q", title="Anteil Kinder (%)"),
+                    alt.Tooltip(f"{KINDER}:Q", title="Kinder"),
+                    alt.Tooltip(f"{ERWACHSENE}:Q", title="Erwachsene"),
+                ],
+            )
         )
     else:
         titel = "Passanten"
         FARBEN = {"Insgesamt": "#495057", "Erwachsene": "#2f9e44", "Kinder": "#f08c00"}
         # melt: aus mehreren Spalten wird eine Zeile pro Balken
-        lang = agg.rename(columns={"total": "Insgesamt", ERWACHSENE: "Erwachsene", KINDER: "Kinder"})
-        lang = lang.melt(id_vars=["label", "anteil"], value_vars=list(werte),
-                         var_name="Gruppe", value_name="Anzahl")
-        chart = alt.Chart(lang).mark_bar().encode(
-            x=x,
-            xOffset=alt.XOffset("Gruppe:N", sort=list(werte)),  # Balken nebeneinander
-            y=alt.Y("Anzahl:Q", title="Anzahl Passanten"),
-            color=alt.Color(
-                "Gruppe:N",
-                # Legende zeigt nur die angehakten Werte
-                scale=alt.Scale(domain=list(werte), range=[FARBEN[w] for w in werte]),
-            ),
-            tooltip=[
-                alt.Tooltip("label:O", title=achse),
-                alt.Tooltip("Gruppe:N"),
-                alt.Tooltip("Anzahl:Q"),
-                alt.Tooltip("anteil:Q", title="Anteil Kinder (%)"),
-            ],
+        lang = agg.rename(
+            columns={"total": "Insgesamt", ERWACHSENE: "Erwachsene", KINDER: "Kinder"}
+        )
+        lang = lang.melt(
+            id_vars=["label", "anteil"],
+            value_vars=list(werte),
+            var_name="Gruppe",
+            value_name="Anzahl",
+        )
+        chart = (
+            alt.Chart(lang)
+            .mark_bar()
+            .encode(
+                x=x,
+                xOffset=alt.XOffset(
+                    "Gruppe:N", sort=list(werte)
+                ),  # Balken nebeneinander
+                y=alt.Y("Anzahl:Q", title="Anzahl Passanten"),
+                color=alt.Color(
+                    "Gruppe:N",
+                    # Legende zeigt nur die angehakten Werte
+                    scale=alt.Scale(
+                        domain=list(werte), range=[FARBEN[w] for w in werte]
+                    ),
+                ),
+                tooltip=[
+                    alt.Tooltip("label:O", title=achse),
+                    alt.Tooltip("Gruppe:N"),
+                    alt.Tooltip("Anzahl:Q"),
+                    alt.Tooltip("anteil:Q", title="Anteil Kinder (%)"),
+                ],
+            )
         )
 
     return chart.properties(
         title=f"{titel} – {name} – {zeitraum} ab {start:%d.%m.%Y}",
-        width="container", height=400,
+        width="container",
+        height=400,
     ).to_dict()
 
 
@@ -232,7 +280,9 @@ Zeitraum = Literal["Tag", "Woche", "Monat", "Jahr"]
 @app.get("/api/optionen")
 @lru_cache(maxsize=32)
 def get_optionen(ort: Ort = "Mitte", zeitraum: Zeitraum = "Tag"):
-    t = df.loc[df["location_name"].str.contains(ort, regex=False), "tag"].drop_duplicates()
+    t = df.loc[
+        df["location_name"].str.contains(ort, regex=False), "tag"
+    ].drop_duplicates()
     # jeden Tag auf den Anfang seines Zeitraums setzen
     if zeitraum == "Woche":
         t = t - pd.to_timedelta(t.dt.weekday, unit="D")

@@ -25,7 +25,12 @@ export default function Diagramm({ ort, zeitraum, datum, anzeige, werte }) {
         setSpec(daten);
       })
       .catch((e) => {
-        if (e.name !== "AbortError") setFehler(String(e.message));
+         if (e.name === "AbortError") return;      // eigene Abbrüche ignorieren
+        if (e instanceof TypeError) {
+          setFehler("Server nicht erreichbar – läuft das Backend?");
+        } else {
+          setFehler(String(e.message));           // Meldung vom Backend
+        }
       });
 
     return () => abbruch.abort(); // alte Anfrage abbrechen
